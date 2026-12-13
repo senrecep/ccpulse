@@ -441,11 +441,13 @@ The body is a flat JSON object keyed by the last part of each field path, plus `
 
 Start with `ccpulse doctor`. It prints the config path and any problems in it, which account it detected (masked) and which key to use in `accounts`, whether `settings.json` points at ccpulse, and how long a render takes.
 
-- **Boxes or question marks instead of icons:** your terminal font has no Nerd Font glyphs. Set `"icons": "ascii"`.
-- **Line cut off or segments missing:** export `COLUMNS` in your shell profile so ccpulse knows the real width, or lower priorities of segments you care less about.
-- **No 5h / wk segment:** Claude Code sends rate limits only for subscription accounts after the first response of a session. Until then ccpulse falls back to the usage cache in `~/.claude.json` when it is fresh (marked `~`).
-- **Git info lags a few seconds:** that is the cache; tune `segments.git.cache_ttl_seconds`.
-- **Want to see what it would render:** `ccpulse preview`, or pipe a saved payload into `ccpulse`.
+| Symptom | What to do |
+|---|---|
+| Boxes or question marks instead of icons | Your terminal font has no Nerd Font glyphs. Set `"icons": "ascii"`. |
+| Line cut off or segments missing | Export `COLUMNS` in your shell profile so ccpulse knows the real width, or lower the priority of segments you care less about. |
+| No 5h / wk segment | Claude Code sends rate limits only for subscription accounts, and only after the first response of a session. Until then ccpulse falls back to the usage cache in `~/.claude.json` when it is fresh (marked `~`). |
+| Git info lags a few seconds | That is the cache. Tune `segments.git.cache_ttl_seconds`. |
+| You want to see what it would render | Run `ccpulse preview`, or pipe a saved payload into `ccpulse`. |
 
 ## Alternatives
 
