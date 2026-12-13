@@ -1,0 +1,1050 @@
+{
+  "$id": "https://raw.githubusercontent.com/senrecep/ccpulse/main/schema/config.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "description": "JSON Schema URL for editor autocomplete. Ignored by ccpulse.",
+      "type": "string"
+    },
+    "accounts": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "color": {
+            "default": "",
+            "description": "Badge background: blue, purple, green, red, orange, cyan, magenta, yellow, gray, teal, 0-255 or #rrggbb.",
+            "type": "string"
+          },
+          "label": {
+            "default": "",
+            "description": "Text shown in the account badge.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "default": {},
+      "description": "Per-account label and badge color, keyed by oauthAccount.accountUuid or organizationUuid (see ccpulse doctor).",
+      "type": "object"
+    },
+    "colors": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "description": "Emit ANSI colors. A non-empty NO_COLOR in the environment turns colors off.",
+          "type": "boolean"
+        },
+        "palette": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {
+            "accent": "cyan",
+            "critical": "bold red",
+            "good": "green",
+            "high": "208",
+            "muted": "dim",
+            "separator": "dim",
+            "warn": "yellow"
+          },
+          "description": "Theme roles (muted, good, warn, high, critical, accent, separator) to color specs: named ANSI (red, bright_blue), 0-255, #rrggbb, plus bold/dim/italic/underline and bg:<color>.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "icons": {
+      "default": "nerd",
+      "description": "Icon set: Nerd Font glyphs, plain ASCII labels, or no icons. Env CCPULSE_ICONS overrides.",
+      "enum": [
+        "nerd",
+        "ascii",
+        "none"
+      ],
+      "type": "string"
+    },
+    "layout": {
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "default": [
+            [
+              "account",
+              "model",
+              "context",
+              "five_hour",
+              "weekly",
+              "cost"
+            ],
+            [
+              "cwd",
+              "git",
+              "omc",
+              "cache",
+              "session",
+              "pr",
+              "vim",
+              "output_style",
+              "session_name",
+              "clock",
+              "version"
+            ]
+          ],
+          "description": "Segment ids per output line, in display order.",
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "padding": {
+          "default": 0,
+          "description": "Spaces added before each line (counted in the width budget).",
+          "type": "integer"
+        },
+        "separator": {
+          "default": " │ ",
+          "description": "Text between segments.",
+          "type": "string"
+        },
+        "single_line": {
+          "default": [
+            "account",
+            "model",
+            "context",
+            "five_hour"
+          ],
+          "description": "Segment ids for narrow terminals.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "single_line_below_columns": {
+          "default": 60,
+          "description": "Below this terminal width only single_line is rendered.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "privacy": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "Private mode for screen sharing. Env CCPULSE_PRIVATE=1 forces it on. The hide_* flags apply only in private mode.",
+          "type": "boolean"
+        },
+        "hide_email_domain": {
+          "default": true,
+          "description": "Show 'acct' instead of a masked email such as j***@example.com.",
+          "type": "boolean"
+        },
+        "hide_links": {
+          "default": true,
+          "description": "Do not emit OSC 8 hyperlinks (file paths, PR URLs).",
+          "type": "boolean"
+        },
+        "hide_org": {
+          "default": true,
+          "description": "Show 'acct' instead of a label taken from the CLAUDE_CONFIG_DIR name, which often names an employer or client.",
+          "type": "boolean"
+        },
+        "hide_paths": {
+          "default": true,
+          "description": "Show only the last directory name in cwd.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "relay": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_remote": {
+          "default": false,
+          "description": "Allow non-loopback hosts (plain HTTP, no TLS).",
+          "type": "boolean"
+        },
+        "dedupe": {
+          "default": true,
+          "description": "Send only when the field values changed for this session.",
+          "type": "boolean"
+        },
+        "dial_timeout_ms": {
+          "default": 15,
+          "description": "TCP connect timeout.",
+          "type": "integer"
+        },
+        "enabled": {
+          "default": false,
+          "description": "POST selected payload fields to a local HTTP endpoint on each change.",
+          "type": "boolean"
+        },
+        "extra": {
+          "default": {
+            "hook_type": "StatusLine"
+          },
+          "description": "Constant keys added to the body.",
+          "type": "object"
+        },
+        "fields": {
+          "default": [
+            "session_id",
+            "context_window.context_window_size"
+          ],
+          "description": "Dotted stdin paths to send; the body key is the last path element. Nothing is sent while any field is missing.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "query_from_env": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {
+            "chirp_session_id": "CHIRP_NOTIFICATION_ID"
+          },
+          "description": "Query parameter to environment variable; added only when the variable is set.",
+          "type": "object"
+        },
+        "url": {
+          "default": "http://127.0.0.1:56747/chirp/hook/notification",
+          "description": "http:// URL. Only loopback hosts unless allow_remote is true.",
+          "type": "string"
+        },
+        "wait_ms": {
+          "default": 20,
+          "description": "How long to give the server to read the request before moving on.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "segments": {
+      "additionalProperties": false,
+      "properties": {
+        "account": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "label_fallback": {
+              "default": [
+                "map",
+                "config_dir",
+                "masked_email"
+              ],
+              "description": "Label sources tried in order: the accounts map, basename of CLAUDE_CONFIG_DIR, masked email.",
+              "items": {
+                "enum": [
+                  "map",
+                  "config_dir",
+                  "masked_email"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "priority": {
+              "default": 100,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "show_auth": {
+              "default": true,
+              "description": "Show the provider for non-subscription auth (API, bedrock, vertex, foundry, gateway).",
+              "type": "boolean"
+            },
+            "show_plan": {
+              "default": true,
+              "description": "Show the subscription plan (Pro, Max5x, Team·5x, ...).",
+              "type": "boolean"
+            },
+            "style": {
+              "default": "bold bright_white",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "cache": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "expiring_seconds": {
+              "default": 60,
+              "description": "A warm cache counts as expiring with less than this left.",
+              "type": "number"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "priority": {
+              "default": 10,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "show_when": {
+              "default": "cold_or_expiring",
+              "description": "When to show prompt cache state.",
+              "enum": [
+                "cold_or_expiring",
+                "always",
+                "never"
+              ],
+              "type": "string"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "clock": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": false,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "format": {
+              "default": "15:04",
+              "description": "Go time layout, e.g. 15:04 or 3:04PM.",
+              "type": "string"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "priority": {
+              "default": 14,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "context": {
+          "additionalProperties": false,
+          "properties": {
+            "bar": {
+              "default": true,
+              "description": "Draw a bar before the percentage.",
+              "type": "boolean"
+            },
+            "bar_width": {
+              "default": 10,
+              "description": "Bar cells.",
+              "type": "integer"
+            },
+            "enabled": {
+              "default": true,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "metric": {
+              "default": "auto_compact",
+              "description": "auto_compact: Claude Code's used_percentage (measured against the auto-compact window). full_window: total_input_tokens / context_window_size.",
+              "enum": [
+                "auto_compact",
+                "full_window"
+              ],
+              "type": "string"
+            },
+            "priority": {
+              "default": 100,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            },
+            "thresholds": {
+              "default": [
+                50,
+                70,
+                85
+              ],
+              "description": "1-3 ascending percentages where warn / high / critical colors start (with fewer values the last is critical).",
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "cost": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "mode": {
+              "default": "auto",
+              "description": "auto shows cost only for non-subscription auth.",
+              "enum": [
+                "auto",
+                "always",
+                "never"
+              ],
+              "type": "string"
+            },
+            "priority": {
+              "default": 40,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "show_rate": {
+              "default": true,
+              "description": "Append $/h after the first minute.",
+              "type": "boolean"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "cwd": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "max_segments": {
+              "default": 2,
+              "description": "Directories kept by the short style.",
+              "type": "integer"
+            },
+            "osc8": {
+              "default": true,
+              "description": "Make the path a clickable file:// link.",
+              "type": "boolean"
+            },
+            "path_style": {
+              "default": "repo_relative",
+              "description": "repo_relative: path inside the git repo (short outside one). short: ~/…/last N dirs. full: ~-abbreviated full path.",
+              "enum": [
+                "repo_relative",
+                "basename",
+                "full",
+                "short"
+              ],
+              "type": "string"
+            },
+            "priority": {
+              "default": 65,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "five_hour": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "label": {
+              "default": "5h",
+              "description": "Text before the percentage.",
+              "type": "string"
+            },
+            "min_elapsed_minutes": {
+              "default": 15,
+              "description": "No pace before this many minutes have passed.",
+              "type": "number"
+            },
+            "min_elapsed_pct": {
+              "default": 10,
+              "description": "No pace before this share of the window has passed.",
+              "type": "number"
+            },
+            "pace_threshold": {
+              "default": 1.15,
+              "description": "used%/elapsed% ratio that counts as ahead; 2 minus this counts as behind.",
+              "type": "number"
+            },
+            "pin_above_pct": {
+              "default": 70,
+              "description": "Never hide this segment when usage is at or above this percentage. 0 turns pinning off.",
+              "type": "number"
+            },
+            "priority": {
+              "default": 60,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "show_eta": {
+              "default": true,
+              "description": "When ahead of pace, show the time until 100% at the current rate.",
+              "type": "boolean"
+            },
+            "show_pace": {
+              "default": true,
+              "description": "Show ▲ / ▼ when usage runs ahead of / behind the clock.",
+              "type": "boolean"
+            },
+            "show_reset": {
+              "default": true,
+              "description": "Show time until the window resets.",
+              "type": "boolean"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            },
+            "thresholds": {
+              "default": [
+                90
+              ],
+              "description": "1-3 ascending usage percentages for warn / high / critical colors.",
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "usage_cache_max_age_minutes": {
+              "default": 15,
+              "description": "Ignore the usage cache when older than this.",
+              "type": "number"
+            },
+            "use_usage_cache": {
+              "default": true,
+              "description": "When stdin has no rate_limits, fall back to ~/.claude.json cachedUsageUtilization (shown with ~).",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "git": {
+          "additionalProperties": false,
+          "properties": {
+            "cache_ttl_seconds": {
+              "default": 5,
+              "description": "Refresh git status in the background when the cache is older than this.",
+              "type": "integer"
+            },
+            "enabled": {
+              "default": true,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "lock_stale_seconds": {
+              "default": 10,
+              "description": "Reclaim a refresh lock left behind by a crashed refresh after this long.",
+              "type": "integer"
+            },
+            "priority": {
+              "default": 55,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "refresh_timeout_seconds": {
+              "default": 8,
+              "description": "Kill a background git status that runs longer than this.",
+              "type": "integer"
+            },
+            "show_ahead_behind": {
+              "default": true,
+              "description": "Show ↑ahead ↓behind.",
+              "type": "boolean"
+            },
+            "show_counts": {
+              "default": true,
+              "description": "Show ●modified and +untracked counts.",
+              "type": "boolean"
+            },
+            "show_worktree": {
+              "default": true,
+              "description": "Show wt:<name> inside a Claude Code worktree.",
+              "type": "boolean"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "model": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "priority": {
+              "default": 70,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "short_names": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "default": {},
+              "description": "Display name (without the 'Claude ' prefix) to replacement text.",
+              "type": "object"
+            },
+            "show_1m": {
+              "default": true,
+              "description": "Append 1M for 1M-token context windows.",
+              "type": "boolean"
+            },
+            "show_effort": {
+              "default": true,
+              "description": "Append ·effort (low, med, high, xhigh, max).",
+              "type": "boolean"
+            },
+            "show_fast": {
+              "default": true,
+              "description": "Append » in fast mode.",
+              "type": "boolean"
+            },
+            "show_thinking": {
+              "default": true,
+              "description": "Append +T when extended thinking is on.",
+              "type": "boolean"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "omc": {
+          "additionalProperties": false,
+          "properties": {
+            "agent_stale_minutes": {
+              "default": 120,
+              "description": "Ignore the subagent tracking file when older than this.",
+              "type": "number"
+            },
+            "enabled": {
+              "default": true,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "modes": {
+              "default": [
+                "autopilot",
+                "ralph",
+                "ultragoal",
+                "team",
+                "ultrawork",
+                "ralplan",
+                "autoresearch",
+                "deep-interview",
+                "self-improve",
+                "ultraqa"
+              ],
+              "description": "Mode names to look for (<mode>-state.json).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "priority": {
+              "default": 30,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "stale_minutes": {
+              "default": 30,
+              "description": "Ignore mode state files not written for this long.",
+              "type": "number"
+            },
+            "state_dirs": {
+              "default": [],
+              "description": "Extra .omc roots to search (each containing state/sessions/<id>).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_style": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": false,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "hide_default": {
+              "default": true,
+              "description": "Hide when the style is \"default\".",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "priority": {
+              "default": 16,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "pr": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": false,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "osc8": {
+              "default": true,
+              "description": "Link the PR number to its URL.",
+              "type": "boolean"
+            },
+            "priority": {
+              "default": 24,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "show_state": {
+              "default": true,
+              "description": "Append the review state.",
+              "type": "boolean"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "session": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": false,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "priority": {
+              "default": 22,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "show_duration": {
+              "default": true,
+              "description": "Session wall time.",
+              "type": "boolean"
+            },
+            "show_lines": {
+              "default": true,
+              "description": "Lines added / removed.",
+              "type": "boolean"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "session_name": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": false,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "max_length": {
+              "default": 30,
+              "description": "Cut longer names with ….",
+              "type": "integer"
+            },
+            "priority": {
+              "default": 18,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "version": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": false,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "priority": {
+              "default": 12,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "vim": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": false,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "priority": {
+              "default": 20,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "weekly": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Render this segment when it appears in the layout.",
+              "type": "boolean"
+            },
+            "icon": {
+              "default": "",
+              "description": "Icon override. Empty uses the icon set; \"none\" removes it.",
+              "type": "string"
+            },
+            "label": {
+              "default": "wk",
+              "description": "Text before the percentage.",
+              "type": "string"
+            },
+            "min_elapsed_minutes": {
+              "default": 15,
+              "description": "No pace before this many minutes have passed.",
+              "type": "number"
+            },
+            "min_elapsed_pct": {
+              "default": 10,
+              "description": "No pace before this share of the window has passed.",
+              "type": "number"
+            },
+            "pace_threshold": {
+              "default": 1.15,
+              "description": "used%/elapsed% ratio that counts as ahead; 2 minus this counts as behind.",
+              "type": "number"
+            },
+            "pin_above_pct": {
+              "default": 0,
+              "description": "Never hide this segment when usage is at or above this percentage. 0 turns pinning off.",
+              "type": "number"
+            },
+            "priority": {
+              "default": 50,
+              "description": "Width pressure order: lower priorities shrink and hide first. 100 or more is never hidden.",
+              "type": "integer"
+            },
+            "scoped_min_pct": {
+              "default": 50,
+              "description": "Only show per-model limits at or above this percentage.",
+              "type": "number"
+            },
+            "show_eta": {
+              "default": true,
+              "description": "When ahead of pace, show the time until 100% at the current rate.",
+              "type": "boolean"
+            },
+            "show_pace": {
+              "default": true,
+              "description": "Show ▲ / ▼ when usage runs ahead of / behind the clock.",
+              "type": "boolean"
+            },
+            "show_reset": {
+              "default": true,
+              "description": "Show time until the window resets.",
+              "type": "boolean"
+            },
+            "show_scoped_models": {
+              "default": true,
+              "description": "Append per-model weekly limits from the usage cache, e.g. · Opus 63%.",
+              "type": "boolean"
+            },
+            "style": {
+              "default": "",
+              "description": "Color spec for the segment's plain text (threshold colors still apply to values).",
+              "type": "string"
+            },
+            "thresholds": {
+              "default": [
+                90
+              ],
+              "description": "1-3 ascending usage percentages for warn / high / critical colors.",
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "usage_cache_max_age_minutes": {
+              "default": 15,
+              "description": "Ignore the usage cache when older than this.",
+              "type": "number"
+            },
+            "use_usage_cache": {
+              "default": true,
+              "description": "When stdin has no rate_limits, fall back to ~/.claude.json cachedUsageUtilization (shown with ~).",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "title": "ccpulse config",
+  "type": "object"
+}

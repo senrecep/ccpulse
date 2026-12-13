@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/senrecep/ccpulse/main/schema/config.schema.json",
+  "icons": "ascii",
+  "layout": {
+    "lines": [["account", "model", "context", "five_hour", "weekly"]]
+  },
+  "segments": {
+    "account": { "show_plan": false }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "session_id": "11111111-2222-4333-8444-555555555555",
+  "cwd": "/work/acme-api/src/Api",
+  "transcript_path": "/work/dev/.claude/projects/x.jsonl",
+  "version": "2.1.346",
+  "model": {
+    "id": "claude-opus-5-5",
+    "display_name": "Opus 5.5"
+  },
+  "workspace": {
+    "current_dir": "/work/acme-api/src/Api",
+    "project_dir": "/work/acme-api",
+    "added_dirs": []
+  },
+  "output_style": {
+    "name": "Explanatory"
+  },
+  "cost": {
+    "total_cost_usd": 6.08,
+    "total_duration_ms": 1789921,
+    "total_api_duration_ms": 949768,
+    "total_lines_added": 40,
+    "total_lines_removed": 0
+  },
+  "context_window": {
+    "total_input_tokens": 68000,
+    "total_output_tokens": 1676,
+    "context_window_size": 200000,
+    "used_percentage": 34,
+    "remaining_percentage": 66
+  },
+  "exceeds_200k_tokens": false,
+  "fast_mode": false,
+  "thinking": {
+    "enabled": true
+  },
+  "effort": {
+    "level": "medium"
+  },
+  "prompt_cache": {
+    "warm": true,
+    "caching_observed": true,
+    "ttl": "1h",
+    "expires_at": 1797186800
+  },
+  "_now": 1797185000,
+  "rate_limits": {
+    "five_hour": {
+      "used_percentage": 55,
+      "resets_at": 1797198620
+    },
+    "seven_day": {
+      "used_percentage": 21,
+      "resets_at": 1797566600
+    }
+  },
+  "_account": {
+    "oauthAccount": {
+      "accountUuid": "00000000-0000-4000-8000-000000000001",
+      "organizationUuid": "00000000-0000-4000-8000-0000000000a1",
+      "emailAddress": "dev.user@example-corp.test",
+      "organizationType": "claude_team",
+      "billingType": "stripe_subscription",
+      "seatTier": "team_tier_1",
+      "userRateLimitTier": "default_claude_max_5x"
+    },
+    "cachedUsageUtilization": {
+      "accountUuid": "00000000-0000-4000-8000-000000000001",
+      "fetchedAtMs": 1797184940000,
+      "utilization": {
+        "five_hour": {
+          "utilization": 22,
+          "resets_at": "2026-12-13T21:03:20+00:00"
+        },
+        "seven_day": {
+          "utilization": 21,
+          "resets_at": "2026-12-17T18:03:20+00:00"
+        },
+        "limits": []
+      }
+    }
+  },
+  "session_name": "refactor auth flow",
+  "vim": {
+    "mode": "NORMAL"
+  },
+  "pr": {
+    "number": 123,
+    "url": "https://github.example.test/acme/acme-api/pull/123",
+    "review_state": "approved",
+    "kind": "github"
+  }
+}

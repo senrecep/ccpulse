@@ -1,0 +1,44 @@
+{
+  "session_id": "11111111-2222-4333-8444-555555555555",
+  "cwd": "/work/acme-api/src/Api",
+  "transcript_path": "/work/dev/.claude/projects/x.jsonl",
+  "version": "2.1.346",
+  "model": {
+    "id": "claude-sonnet-5",
+    "display_name": "Sonnet 5"
+  },
+  "workspace": {
+    "current_dir": "/work/acme-api/src/Api",
+    "project_dir": "/work/acme-api",
+    "added_dirs": []
+  },
+  "output_style": {
+    "name": "default"
+  },
+  "cost": {
+    "total_cost_usd": 3.42,
+    "total_duration_ms": 1350000,
+    "total_api_duration_ms": 949768,
+    "total_lines_added": 40,
+    "total_lines_removed": 0
+  },
+  "context_window": {
+    "total_input_tokens": 68000,
+    "total_output_tokens": 1676,
+    "context_window_size": 200000,
+    "used_percentage": 18,
+    "remaining_percentage": 66
+  },
+  "exceeds_200k_tokens": false,
+  "fast_mode": false,
+  "thinking": {
+    "enabled": false
+  },
+  "effort": {
+    "level": "low"
+  },
+  "_now": 1797185000,
+  "_account": {
+    "oauthAccount": null
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "session_id": "11111111-2222-4333-8444-555555555555",
+  "cwd": "/work/widget-lib",
+  "transcript_path": "/work/dev/.claude/projects/x.jsonl",
+  "version": "2.1.346",
+  "model": {
+    "id": "claude-opus-5-5",
+    "display_name": "Opus 5.5"
+  },
+  "workspace": {
+    "current_dir": "/work/widget-lib",
+    "project_dir": "/work/acme-api",
+    "added_dirs": []
+  },
+  "output_style": {
+    "name": "default"
+  },
+  "cost": {
+    "total_cost_usd": 6.08,
+    "total_duration_ms": 1789921,
+    "total_api_duration_ms": 949768,
+    "total_lines_added": 40,
+    "total_lines_removed": 0
+  },
+  "context_window": {
+    "total_input_tokens": 68000,
+    "total_output_tokens": 1676,
+    "context_window_size": 200000,
+    "used_percentage": 88,
+    "remaining_percentage": 66
+  },
+  "exceeds_200k_tokens": false,
+  "fast_mode": false,
+  "thinking": {
+    "enabled": true
+  },
+  "effort": {
+    "level": "high"
+  },
+  "prompt_cache": {
+    "warm": false,
+    "caching_observed": true,
+    "ttl": "5m",
+    "expires_at": 1797184900
+  },
+  "_now": 1797185000,
+  "rate_limits": {
+    "five_hour": {
+      "used_percentage": 91,
+      "resets_at": 1797188900
+    },
+    "seven_day": {
+      "used_percentage": 74,
+      "resets_at": 1797368600
+    }
+  },
+  "_account": {
+    "oauthAccount": {
+      "accountUuid": "00000000-0000-4000-8000-000000000002",
+      "organizationUuid": "00000000-0000-4000-8000-0000000000a2",
+      "emailAddress": "jane.doe@personal-mail.test",
+      "organizationType": "claude_max",
+      "billingType": "stripe_subscription",
+      "userRateLimitTier": "default_claude_max_20x"
+    },
+    "cachedUsageUtilization": {
+      "accountUuid": "00000000-0000-4000-8000-000000000002",
+      "fetchedAtMs": 1797184940000,
+      "utilization": {
+        "five_hour": {
+          "utilization": 91,
+          "resets_at": "2026-12-13T19:03:20+00:00"
+        },
+        "seven_day": {
+          "utilization": 74,
+          "resets_at": "2026-12-15T21:03:20+00:00"
+        },
+        "limits": [
+          {
+            "kind": "weekly_scoped",
+            "group": "weekly",
+            "percent": 82,
+            "resets_at": "2026-12-15T21:03:20+00:00",
+            "scope": {
+              "model": {
+                "id": null,
+                "display_name": "Opus"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "$schema": "https://raw.githubusercontent.com/senrecep/ccpulse/main/schema/config.schema.json",
+  "layout": {
+    "lines": [
+      [
+        "account",
+        "model",
+        "context",
+        "five_hour",
+        "weekly",
+        "cost"
+      ],
+      [
+        "cwd",
+        "git",
+        "omc",
+        "cache",
+        "session",
+        "pr",
+        "vim",
+        "output_style",
+        "session_name",
+        "clock",
+        "version"
+      ]
+    ],
+    "single_line_below_columns": 60,
+    "single_line": [
+      "account",
+      "model",
+      "context",
+      "five_hour"
+    ],
+    "separator": " │ ",
+    "padding": 0
+  },
+  "icons": "nerd",
+  "colors": {
+    "enabled": true,
+    "palette": {
+      "accent": "cyan",
+      "critical": "bold red",
+      "good": "green",
+      "high": "208",
+      "muted": "dim",
+      "separator": "dim",
+      "warn": "yellow"
+    }
+  },
+  "privacy": {
+    "enabled": false,
+    "hide_email_domain": true,
+    "hide_org": true,
+    "hide_paths": true,
+    "hide_links": true
+  },
+  "accounts": {},
+  "segments": {
+    "account": {
+      "enabled": true,
+      "icon": "",
+      "style": "bold bright_white",
+      "priority": 100,
+      "label_fallback": [
+        "map",
+        "config_dir",
+        "masked_email"
+      ],
+      "show_plan": true,
+      "show_auth": true
+    },
+    "model": {
+      "enabled": true,
+      "icon": "",
+      "style": "",
+      "priority": 70,
+      "short_names": {},
+      "show_effort": true,
+      "show_thinking": true,
+      "show_fast": true,
+      "show_1m": true
+    },
+    "context": {
+      "enabled": true,
+      "icon": "",
+      "style": "",
+      "priority": 100,
+      "bar": true,
+      "bar_width": 10,
+      "thresholds": [
+        50,
+        70,
+        85
+      ],
+      "metric": "auto_compact"
+    },
+    "five_hour": {
+      "enabled": true,
+      "icon": "",
+      "style": "",
+      "priority": 60,
+      "label": "5h",
+      "show_reset": true,
+      "show_pace": true,
+      "show_eta": true,
+      "pace_threshold": 1.15,
+      "min_elapsed_pct": 10,
+      "min_elapsed_minutes": 15,
+      "thresholds": [
+        90
+      ],
+      "pin_above_pct": 70,
+      "use_usage_cache": true,
+      "usage_cache_max_age_minutes": 15
+    },
+    "weekly": {
+      "enabled": true,
+      "icon": "",
+      "style": "",
+      "priority": 50,
+      "label": "wk",
+      "show_reset": true,
+      "show_pace": true,
+      "show_eta": true,
+      "pace_threshold": 1.15,
+      "min_elapsed_pct": 10,
+      "min_elapsed_minutes": 15,
+      "thresholds": [
+        90
+      ],
+      "pin_above_pct": 0,
+      "use_usage_cache": true,
+      "usage_cache_max_age_minutes": 15,
+      "show_scoped_models": true,
+      "scoped_min_pct": 50
+    },
+    "cost": {
+      "enabled": true,
+      "icon": "",
+      "style": "",
+      "priority": 40,
+      "mode": "auto",
+      "show_rate": true
+    },
+    "cwd": {
+      "enabled": true,
+      "icon": "",
+      "style": "",
+      "priority": 65,
+      "path_style": "repo_relative",
+      "max_segments": 2,
+      "osc8": true
+    },
+    "git": {
+      "enabled": true,
+      "icon": "",
+      "style": "",
+      "priority": 55,
+      "show_counts": true,
+      "show_ahead_behind": true,
+      "show_worktree": true,
+      "cache_ttl_seconds": 5,
+      "lock_stale_seconds": 10,
+      "refresh_timeout_seconds": 8
+    },
+    "omc": {
+      "enabled": true,
+      "icon": "",
+      "style": "",
+      "priority": 30,
+      "stale_minutes": 30,
+      "agent_stale_minutes": 120,
+      "state_dirs": [],
+      "modes": [
+        "autopilot",
+        "ralph",
+        "ultragoal",
+        "team",
+        "ultrawork",
+        "ralplan",
+        "autoresearch",
+        "deep-interview",
+        "self-improve",
+        "ultraqa"
+      ]
+    },
+    "cache": {
+      "enabled": true,
+      "icon": "",
+      "style": "",
+      "priority": 10,
+      "show_when": "cold_or_expiring",
+      "expiring_seconds": 60
+    },
+    "session": {
+      "enabled": false,
+      "icon": "",
+      "style": "",
+      "priority": 22,
+      "show_duration": true,
+      "show_lines": true
+    },
+    "pr": {
+      "enabled": false,
+      "icon": "",
+      "style": "",
+      "priority": 24,
+      "show_state": true,
+      "osc8": true
+    },
+    "vim": {
+      "enabled": false,
+      "icon": "",
+      "style": "",
+      "priority": 20
+    },
+    "output_style": {
+      "enabled": false,
+      "icon": "",
+      "style": "",
+      "priority": 16,
+      "hide_default": true
+    },
+    "session_name": {
+      "enabled": false,
+      "icon": "",
+      "style": "",
+      "priority": 18,
+      "max_length": 30
+    },
+    "clock": {
+      "enabled": false,
+      "icon": "",
+      "style": "",
+      "priority": 14,
+      "format": "15:04"
+    },
+    "version": {
+      "enabled": false,
+      "icon": "",
+      "style": "",
+      "priority": 12
+    }
+  },
+  "relay": {
+    "enabled": false,
+    "url": "http://127.0.0.1:56747/chirp/hook/notification",
+    "allow_remote": false,
+    "query_from_env": {
+      "chirp_session_id": "CHIRP_NOTIFICATION_ID"
+    },
+    "fields": [
+      "session_id",
+      "context_window.context_window_size"
+    ],
+    "extra": {
+      "hook_type": "StatusLine"
+    },
+    "dial_timeout_ms": 15,
+    "wait_ms": 20,
+    "dedupe": true
+  }
+}

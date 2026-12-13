@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/senrecep/ccpulse/main/schema/config.schema.json",
+  "icons": "none",
+  "layout": {
+    "lines": [["model", "context", "five_hour", "weekly", "git"]],
+    "separator": " · "
+  },
+  "segments": {
+    "model": { "short_names": { "Opus 5.5": "O5.5", "Sonnet 5": "S5" }, "show_thinking": false },
+    "context": { "bar": false },
+    "five_hour": { "show_eta": false },
+    "weekly": { "show_reset": false, "show_scoped_models": false },
+    "git": { "show_counts": false }
+  }
+}

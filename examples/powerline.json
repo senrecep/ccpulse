@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/senrecep/ccpulse/main/schema/config.schema.json",
+  "icons": "nerd",
+  "layout": {
+    "lines": [
+      ["account", "model", "context", "five_hour", "weekly", "cost"],
+      ["cwd", "git", "pr", "session", "vim", "clock"]
+    ],
+    "separator": "  ",
+    "padding": 1
+  },
+  "colors": {
+    "palette": {
+      "good": "#7ec07e",
+      "warn": "#e5c07b",
+      "high": "#d19a66",
+      "critical": "bold #e06c75",
+      "accent": "#61afef",
+      "muted": "#5c6370",
+      "separator": "#3e4451"
+    }
+  },
+  "accounts": {
+    "00000000-0000-4000-8000-000000000001": { "label": "work", "color": "blue" },
+    "00000000-0000-4000-8000-000000000002": { "label": "personal", "color": "purple" }
+  },
+  "segments": {
+    "model": { "style": "bold" },
+    "cwd": { "style": "#61afef" },
+    "git": { "style": "#c678dd" },
+    "pr": { "enabled": true },
+    "session": { "enabled": true },
+    "vim": { "enabled": true },
+    "clock": { "enabled": true, "format": "15:04" }
+  }
+}
